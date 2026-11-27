@@ -77,7 +77,9 @@ POST:  /tasks
 Request Body:
 {
   "title": "Learn Express.js",
+
   "description": "Understand REST API development",
+
   "completed": false
 }
 
