@@ -1,13 +1,10 @@
-
 # Task Management REST API
 
 ## About the Project
 
-A simple RESTful API developed using Node.js and Express.js
-to manage tasks through CRUD operations.
+A simple RESTful API developed using Node.js and Express.js to manage tasks through CRUD operations.
 
-The application stores task information in an in-memory
-JavaScript array without using an external database.
+The application stores task information in an in-memory JavaScript array without using an external database.
 
 ## Technologies Used
 
@@ -32,58 +29,88 @@ JavaScript array without using an external database.
 
 ## Project Structure
 
+```text
 osumare-task-api/
-|
-|-- server.js
-|-- package.json
-|-- package-lock.json
-|-- README.md
-|-- .gitignore
+│
+├── server.js
+├── package.json
+├── package-lock.json
+├── README.md
+└── .gitignore
+```
 
 ## Installation and Setup
 
-1. Clone the repository.
-   git clone https://github.com/codewsakp/Osumare-Backend-Task-API-Testing.
+1. Clone the repository:
 
-2. Navigate to the project directory.
+   ```bash
+   git clone https://github.com/codewsakp/Osumare-Backend-Task-API-Testing.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
    cd osumare-task-api
+   ```
 
-3. Install dependencies.
-    npm start
+3. Install dependencies:
+
+   ```bash
    npm install
+   ```
 
-4. Start the development server.
+4. Start the development server:
+
+   ```bash
    npm run dev
+   ```
 
 5. The API will be available at:
-   http://localhost:3000
+
+   `http://localhost:3000`
 
 ## Task Object Structure
+
+Each task follows the following structure:
+
+```json
 {
   "id": 1,
   "title": "Learn Node.js",
   "description": "Understand REST APIs",
   "completed": false
 }
+```
 
 ## API Endpoints
-Following url is used as the base URL before the endpoints: 
-http://localhost:3000
+
+The following URL is used as the base URL before the endpoints:
+
+`http://localhost:3000`
 
 ### 1. Create a Task
-(created 2 tasks)
-POST:  /tasks
 
-Request Body:
+**Method:** POST
+
+**Endpoint:** `/tasks`
+
+Two tasks were created during testing.
+
+**Request Body:**
+
+```json
 {
   "title": "Learn Express.js",
-
   "description": "Understand REST API development",
-
   "completed": false
 }
+```
 
-Response: 201 Created
+**Response: 201 Created**
+
+First task:
+
+```json
 {
   "message": "Task created successfully.",
   "task": {
@@ -93,195 +120,299 @@ Response: 201 Created
     "completed": false
   }
 }
+```
+
+Second task:
+
+```json
 {
-    "message": "Task created successfully.",
-    "task": {
-        "id": 2,
-        "title": "Learn API testing",
-        "description": "Understand REST API development",
-        "completed": true
-    }
-}
-
-### 2. Get All Tasks
-GET: /tasks
-
-Response: 200 OK
-Returns the task collection with pagination metadata.
-{
-    "success": true,
-    "pagination": {
-        "totalTasks": 2,
-        "totalPages": 1,
-        "currentPage": 1,
-        "limit": 10
-    },
-    "tasks": [
-        {
-            "id": 1,
-            "title": "Learn Express.js",
-            "description": "Understand REST API development",
-            "completed": false
-        },
-        {
-            "id": 2,
-            "title": "Learn API testing",
-            "description": "Understand REST API development",
-            "completed": true
-        }
-    ]
-}
-
-### 3. Get Task by ID
-
-GET /tasks/2
-
-Response: 200 OK
-Returns the task matching the given ID (here id:2).
-{
+  "message": "Task created successfully.",
+  "task": {
     "id": 2,
     "title": "Learn API testing",
     "description": "Understand REST API development",
     "completed": true
+  }
 }
+```
+
+### 2. Get All Tasks
+
+**Method:** GET
+
+**Endpoint:** `/tasks`
+
+**Response: 200 OK**
+
+Returns the task collection with pagination metadata.
+
+```json
+{
+  "success": true,
+  "pagination": {
+    "totalTasks": 2,
+    "totalPages": 1,
+    "currentPage": 1,
+    "limit": 10
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Learn Express.js",
+      "description": "Understand REST API development",
+      "completed": false
+    },
+    {
+      "id": 2,
+      "title": "Learn API testing",
+      "description": "Understand REST API development",
+      "completed": true
+    }
+  ]
+}
+```
+
+### 3. Get Task by ID
+
+**Method:** GET
+
+**Endpoint:** `/tasks/2`
+
+**Response: 200 OK**
+
+Returns the task matching the given ID (here id: 2).
+
+```json
+{
+  "id": 2,
+  "title": "Learn API testing",
+  "description": "Understand REST API development",
+  "completed": true
+}
+```
 
 ### 4. Update a Task
 
-PUT /tasks/1
+**Method:** PUT
 
-Request Body:
+**Endpoint:** `/tasks/1`
 
+**Request Body:**
+
+```json
 {
   "title": "Learn Node.js and Express",
   "description": "Complete the internship API assignment",
   "completed": true
 }
+```
 
-Response: 200 OK
+**Response: 200 OK**
+
+```json
 {
-    "message": "Task updated successfully.",
-    "task": {
-        "id": 1,
-        "title": "Learn Node.js and Express",
-        "description": "Complete the internship API assignment",
-        "completed": true
-    }
+  "message": "Task updated successfully.",
+  "task": {
+    "id": 1,
+    "title": "Learn Node.js and Express",
+    "description": "Complete the internship API assignment",
+    "completed": true
+  }
 }
+```
 
 ### 5. Delete a Task
-DELETE /tasks/1
 
-Response: 200 OK
+**Method:** DELETE
+
+**Endpoint:** `/tasks/1`
+
+**Response: 200 OK**
+
+```json
 {
-    "message": "Task deleted successfully.",
-    "task": {
-        "id": 1,
-        "title": "Learn Node.js and Express",
-        "description": "Complete the internship API assignment",
-        "completed": true
-    }
+  "message": "Task deleted successfully.",
+  "task": {
+    "id": 1,
+    "title": "Learn Node.js and Express",
+    "description": "Complete the internship API assignment",
+    "completed": true
+  }
 }
+```
 
 ## Pagination, Sorting and Filtering
-Pagination:
+
+The GET `/tasks` endpoint also supports pagination, sorting and filtering.
+
+### 1. Pagination
+
+**Request:**
+
+```http
 GET /tasks?page=1&limit=5
+```
 
-Response: 200 OK
+**Response: 200 OK**
+
+```json
 {
-    "success": true,
-    "pagination": {
-        "totalTasks": 1,
-        "totalPages": 1,
-        "currentPage": 1,
-        "limit": 5
-    },
-    "tasks": [
-        {
-            "id": 2,
-            "title": "Learn API testing",
-            "description": "Understand REST API development",
-            "completed": true
-        }
-    ]
+  "success": true,
+  "pagination": {
+    "totalTasks": 1,
+    "totalPages": 1,
+    "currentPage": 1,
+    "limit": 5
+  },
+  "tasks": [
+    {
+      "id": 2,
+      "title": "Learn API testing",
+      "description": "Understand REST API development",
+      "completed": true
+    }
+  ]
 }
+```
 
-Sorting:
+### 2. Sorting
+
+**Request:**
+
+```http
 GET /tasks?sortBy=title&order=asc
+```
 
-Response: 200 OK
+**Response: 200 OK**
+
+```json
 {
-    "success": true,
-    "pagination": {
-        "totalTasks": 1,
-        "totalPages": 1,
-        "currentPage": 1,
-        "limit": 10
-    },
-    "tasks": [
-        {
-            "id": 2,
-            "title": "Learn API testing",
-            "description": "Understand REST API development",
-            "completed": true
-        }
-    ]
+  "success": true,
+  "pagination": {
+    "totalTasks": 1,
+    "totalPages": 1,
+    "currentPage": 1,
+    "limit": 10
+  },
+  "tasks": [
+    {
+      "id": 2,
+      "title": "Learn API testing",
+      "description": "Understand REST API development",
+      "completed": true
+    }
+  ]
 }
+```
 
-Filtering:
+### 3. Filtering
+
+**Request:**
+
+```http
 GET /tasks?completed=true
+```
 
-Response: 200 OK
+**Response: 200 OK**
+
+```json
 {
-    "success": true,
-    "pagination": {
-        "totalTasks": 1,
-        "totalPages": 1,
-        "currentPage": 1,
-        "limit": 10
-    },
-    "tasks": [
-        {
-            "id": 2,
-            "title": "Learn API testing",
-            "description": "Understand REST API development",
-            "completed": true
-        }
-    ]
+  "success": true,
+  "pagination": {
+    "totalTasks": 1,
+    "totalPages": 1,
+    "currentPage": 1,
+    "limit": 10
+  },
+  "tasks": [
+    {
+      "id": 2,
+      "title": "Learn API testing",
+      "description": "Understand REST API development",
+      "completed": true
+    }
+  ]
 }
+```
 
-Combined:
+### 4. Combined Pagination, Sorting and Filtering
+
+**Request:**
+
+```http
 GET /tasks?page=1&limit=5&sortBy=title&order=desc&completed=false
+```
 
-Response: 200 OK
+**Response: 200 OK**
+
+```json
 {
-    "success": true,
-    "pagination": {
-        "totalTasks": 0,
-        "totalPages": 0,
-        "currentPage": 1,
-        "limit": 5
-    },
-    "tasks": []
+  "success": true,
+  "pagination": {
+    "totalTasks": 0,
+    "totalPages": 0,
+    "currentPage": 1,
+    "limit": 5
+  },
+  "tasks": []
 }
+```
 
-Sorting fields are supported by: id, title.
-Sorting orders are supported by: asc, desc.
+**Supported Sorting Options:**
 
-### If not given any body contents for update query of any tasks it shows incorrect entry
-GET: http://localhost:3000/tasks/1
-Response code: 404 Not Found
+- Sorting fields: `id`, `title`
+- Sorting orders: `asc`, `desc`
+
+## Error Handling
+
+If an update request is made without the required body contents, the API returns a validation error.
+
+**Example:**
+
+**Request:**
+
+```http
+PUT /tasks/1
+```
+
+**Response: 400 Bad Request**
+
+```json
 {
-    "message": "Task not found."
+  "message": "Title and description are required and must be non-empty strings."
 }
+```
+
+If a task with the requested ID does not exist, the API returns:
+
+**Example:**
+
+**Request:**
+
+```http
+GET /tasks/1
+```
+
+**Response: 404 Not Found**
+
+```json
+{
+  "message": "Task not found."
+}
+```
 
 ## HTTP Status Codes
-200 - Successful request
-201 - Resource created
-400 - Invalid input or request
-404 - Task or route not found
-500 - Internal server error
+
+| Status Code | Description |
+|---|---|
+| 200 | Successful request |
+| 201 | Resource created |
+| 400 | Invalid input or request |
+| 404 | Task or route not found |
+| 500 | Internal server error |
 
 ## Validation
+
 - Title is required.
 - Description is required.
 - Title and description cannot be empty.
@@ -289,14 +420,19 @@ Response code: 404 Not Found
 - Invalid task IDs are rejected.
 
 ## Storage
+
 Tasks are stored in a JavaScript array.
+
 Data is temporary and resets whenever the server restarts.
 
 ## Testing
+
 The APIs are tested using Postman.
 
-Base URL:
-http://localhost:3000
+**Base URL:**
+
+`http://localhost:3000`
 
 ## Author
-Sakshi J Patil
+
+**Sakshi J Patil**
