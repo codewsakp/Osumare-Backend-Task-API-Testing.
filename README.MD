@@ -43,7 +43,7 @@ osumare-task-api/
 ## Installation and Setup
 
 1. Clone the repository.
-   git clone YOUR_GITHUB_REPOSITORY_URL
+   git clone https://github.com/codewsakp/Osumare-Backend-Task-API-Testing.
 
 2. Navigate to the project directory.
    cd osumare-task-api
